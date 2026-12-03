@@ -1,2 +1,184 @@
-# -usia
-Łusia 
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Łusia 💖</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f8c8dc, #ffd6e8);
+      position: relative;
+    }
+
+    .card {
+      width: min(94vw, 400px);
+      background: white;
+      padding: 28px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.18);
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .gif {
+      width: 100%;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 110px;
+      margin-top: 10px;
+    }
+
+    button {
+      position: absolute;
+      padding: 12px 28px;
+      font-size: 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+      left: 40px;
+      top: 40px;
+    }
+
+    #no {
+      background: #e9e9e9;
+      color: #555;
+      left: 210px;
+      top: 40px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #777;
+      margin-top: 16px;
+    }
+
+    /* serduszka */
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 22px;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Łusia ! Do you wanna by my mewo for chirtmsas eve? 💖</h1>
+
+    <!-- GIF KOTEK (DARMOWY, LEGALNY) -->
+    <img
+      class="gif"
+      src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif"
+      alt="Cute Valentine Cat"
+    />
+
+    <div class="buttons" id="arena">
+      <button id="yes">TAK 💘</button>
+      <button id="no">NIE</button>
+    </div>
+
+    <div class="note">Opcja „NIE” jest dziś nieaktywna 😳</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const arena = document.getElementById("arena");
+
+    function moveNo(e) {
+      e?.preventDefault?.();
+      const a = arena.getBoundingClientRect();
+      const b = noBtn.getBoundingClientRect();
+
+      const maxX = Math.max(0, a.width  - b.width  - 6);
+      const maxY = Math.max(0, a.height - b.height - 6);
+
+      noBtn.style.left = (Math.random() * maxX) + "px";
+      noBtn.style.top  = (Math.random() * maxY) + "px";
+    }
+
+    ["mouseenter","pointerenter","pointerdown","touchstart","click"]
+      .forEach(ev => noBtn.addEventListener(ev, moveNo, { passive:false }));
+
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      width:100%;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(135deg,#ffb3c6,#ffd6e8);
+      padding:20px;
+    ">
+      <div>
+        <div style="font-size:42px; margin-bottom:16px;">
+           Masz szczęście
+        </div>
+
+        <img
+          src="https://media.giphy.com/media/901mxGLGQN2PyCQpoc/giphy.gif"
+          alt="Labrador GIF"
+          style="
+            max-width:360px;
+            width:90%;
+            border-radius:24px;
+            box-shadow:0 12px 35px rgba(0,0,0,0.25);
+          "
+        />
+      </div>
+    </div>
+  `;
+});
+
+
+
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6500);
+    }, 300);
+  </script>
+
+</body>
+</html>
